@@ -2,9 +2,9 @@
     --bg-color: #ffffff;
     --surface-color: #f8f9fa;
     --text-primary: #111111;
-    --text-secondary: #666666;
+    --text-secondary: #595959;
     --accent-color: #000000;
-    --border-color: #e5e5e5;
+    --border-color: #d4d4d4;
     --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
@@ -22,11 +22,16 @@ body {
     scroll-behavior: smooth;
 }
 
+:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
 /* Navigation */
 header {
     position: sticky;
     top: 0;
-    background: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border-color);
     z-index: 100;
@@ -181,6 +186,7 @@ section {
 .item-title {
     font-size: 1.1rem;
     font-weight: 600;
+    color: var(--text-primary);
 }
 
 /* Lightbox Modal */
@@ -220,25 +226,28 @@ section {
     padding: 1.5rem;
 }
 
+.lightbox-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.lightbox-desc {
+    color: var(--text-secondary);
+}
+
 .close-lightbox {
     position: absolute;
     top: 1rem;
     right: 1rem;
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary);
     border: none;
     width: 36px;
     height: 36px;
     border-radius: 50%;
     font-size: 1.25rem;
     cursor: pointer;
-}
-
-.lightbox-title {
-    margin-bottom: 0.5rem;
-}
-
-.lightbox-desc {
-    color: var(--text-secondary);
 }
 
 /* About Section */
@@ -305,6 +314,8 @@ select {
     border-radius: 6px;
     font-family: inherit;
     font-size: 1rem;
+    color: var(--text-primary);
+    background: #ffffff;
     transition: var(--transition);
 }
 
@@ -329,14 +340,14 @@ select:focus {
 }
 
 .btn-primary:hover {
-    opacity: 0.85;
+    opacity: 0.88;
 }
 
 .form-feedback {
     display: none;
     padding: 1rem;
     background: #e6f4ea;
-    color: #1e7e34;
+    color: #135e29;
     border-radius: 6px;
     font-size: 0.95rem;
 }
@@ -358,6 +369,10 @@ footer {
     cursor: pointer;
     margin-left: 1rem;
     font-size: 0.85rem;
+}
+
+.cms-trigger:hover {
+    color: var(--text-primary);
 }
 
 /* CMS Drawer / Panel */
@@ -400,6 +415,21 @@ footer {
     margin-bottom: 1rem;
 }
 
+.cms-form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.cms-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.cms-submit-btn {
+    width: 100%;
+}
+
 .cms-item-list {
     list-style: none;
     display: flex;
@@ -419,8 +449,8 @@ footer {
 }
 
 .btn-delete {
-    background: #dc3545;
-    color: white;
+    background: #b02a37;
+    color: #ffffff;
     border: none;
     padding: 0.25rem 0.6rem;
     border-radius: 4px;
@@ -430,11 +460,17 @@ footer {
 
 .btn-secondary {
     background: var(--surface-color);
+    color: var(--text-primary);
     border: 1px solid var(--border-color);
     padding: 0.5rem 1rem;
     border-radius: 4px;
     cursor: pointer;
     font-size: 0.85rem;
+}
+
+.reset-cms-btn {
+    width: 100%;
+    color: #b02a37;
 }
 
 @media (max-width: 768px) {
@@ -446,24 +482,4 @@ footer {
     .gallery-grid {
         grid-template-columns: 1fr;
     }
-}
-
-    .cms-form {
-        display: grid;
-        gap: 0.75rem;
-    }
-
-    .cms-field {
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
-    }
-
-    .cms-submit-btn {
-        width: 100%;
-    }
-
-    .reset-cms-btn {
-        width: 100%;
-        color: #dc3545;
 }
