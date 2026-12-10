@@ -119,14 +119,27 @@ function renderGallery() {
     }
 
     grid.innerHTML = filtered.map(project => `
-        <article class="gallery-item" onclick="openLightbox(${project.id})">
-            <img src="${project.image}" alt="${project.title}" loading="lazy">
-            <div class="item-overlay">
-                <span class="item-category">${project.category}</span>
-                <p class="item-title">${project.title}</p>
-            </div>
+        <article class="gallery-item">
+            <button type="button" class="gallery-card-btn" data-id="${project.id}" aria-label="Öppna ${project.title} i bildvisning">
+                <img src="${project.image}" alt="${project.title}" loading="lazy">
+                <div class="item-overlay">
+                    <span class="item-category">${project.category}</span>
+                    <p class="item-title">${project.title}</p>
+                </div>
+            </button>
         </article>
     `).join('');
+
+    attachGalleryEvents();
+}
+
+function attachGalleryEvents() {
+    document.querySelectorAll('.gallery-card-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.id);
+            openLightbox(id);
+        });
+    });
 }
 
 // Lightbox-funktioner
