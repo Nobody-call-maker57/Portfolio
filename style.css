@@ -166,6 +166,18 @@ section {
     transform: scale(1.04);
 }
 
+.gallery-card-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
 .item-overlay {
     padding: 1.25rem;
     background: #fff;
