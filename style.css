@@ -233,6 +233,14 @@ section {
     cursor: pointer;
 }
 
+.lightbox-title {
+    margin-bottom: 0.5rem;
+}
+
+.lightbox-desc {
+    color: var(--text-secondary);
+}
+
 /* About Section */
 .about-section {
     background: var(--surface-color);
@@ -255,6 +263,20 @@ section {
     border-radius: 8px;
     object-fit: cover;
     aspect-ratio: 4/5;
+}
+
+.about-header {
+    margin-bottom: 1.5rem;
+}
+
+.about-bio {
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+}
+
+.about-location {
+    font-weight: 500;
 }
 
 /* Contact Form */
