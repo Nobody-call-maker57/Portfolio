@@ -73,6 +73,7 @@ function renderProfile() {
     document.getElementById('site-logo').textContent = appData.profile.name;
     document.getElementById('footer-name').textContent = appData.profile.name;
     document.getElementById('about-img').src = appData.profile.aboutImg;
+    document.getElementById('about-img').alt = `Porträtt av ${appData.profile.name}`;
     document.getElementById('about-bio').textContent = appData.profile.bio;
 
     // Fyll i CMS-formuläret
@@ -86,21 +87,19 @@ function renderFilters() {
     const filterContainer = document.getElementById('filter-buttons');
     const categories = ['Alla', ...new Set(appData.projects.map(p => p.category))];
 
-    // Återställ filter om vald kategori raderats
     if (!categories.includes(currentFilter)) {
         currentFilter = 'Alla';
     }
 
     filterContainer.innerHTML = categories.map(cat => `
-        <button class="filter-btn ${cat === currentFilter ? 'active' : ''}" data-category="${cat}">
+        <button type="button" class="filter-btn ${cat === currentFilter ? 'active' : ''}" data-category="${cat}" aria-pressed="${cat === currentFilter}">
             ${cat}
         </button>
     `).join('');
 
-    // Koppla klickhändelser
     document.querySelectorAll('.filter-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
-            currentFilter = e.target.dataset.category;
+            currentFilter = e.currentTarget.dataset.category;
             renderFilters();
             renderGallery();
         });
@@ -124,7 +123,7 @@ function renderGallery() {
             <img src="${project.image}" alt="${project.title}" loading="lazy">
             <div class="item-overlay">
                 <span class="item-category">${project.category}</span>
-                <h3 class="item-title">${project.title}</h3>
+                <p class="item-title">${project.title}</p>
             </div>
         </article>
     `).join('');
@@ -135,20 +134,24 @@ function openLightbox(id) {
     const project = appData.projects.find(p => p.id === id);
     if (!project) return;
 
-    document.getElementById('lightbox-img').src = project.image;
+    const lightboxImg = document.getElementById('lightbox-img');
+    lightboxImg.src = project.image;
+    lightboxImg.alt = project.title;
     document.getElementById('lightbox-cat').textContent = project.category;
     document.getElementById('lightbox-title').textContent = project.title;
     document.getElementById('lightbox-desc').textContent = project.description || '';
     document.getElementById('lightbox').classList.add('open');
 }
 
-document.getElementById('close-lightbox').addEventListener('click', () => {
+function closeLightbox() {
     document.getElementById('lightbox').classList.remove('open');
-});
+}
+
+document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
 
 document.getElementById('lightbox').addEventListener('click', (e) => {
     if (e.target.id === 'lightbox') {
-        document.getElementById('lightbox').classList.remove('open');
+        closeLightbox();
     }
 });
 
@@ -165,13 +168,23 @@ document.getElementById('contact-form').addEventListener('submit', (e) => {
 
 // --- CMS LOGIK ---
 const cmsPanel = document.getElementById('cms-panel');
-document.getElementById('open-cms-btn').addEventListener('click', () => cmsPanel.classList.add('open'));
-document.getElementById('close-cms-btn').addEventListener('click', () => cmsPanel.classList.remove('open'));
+const openCmsBtn = document.getElementById('open-cms-btn');
 
-// Kortkommando Alt + A för att öppna CMS
+function setCMSOpen(isOpen) {
+    cmsPanel.classList.toggle('open', isOpen);
+    openCmsBtn.setAttribute('aria-expanded', String(isOpen));
+}
+
+openCmsBtn.addEventListener('click', () => setCMSOpen(true));
+document.getElementById('close-cms-btn').addEventListener('click', () => setCMSOpen(false));
+
+// Kortkommando Alt + A och Escape för att stänga modal/panel
 document.addEventListener('keydown', (e) => {
     if (e.altKey && e.key.toLowerCase() === 'a') {
-        cmsPanel.classList.toggle('open');
+        setCMSOpen(!cmsPanel.classList.contains('open'));
+    } else if (e.key === 'Escape') {
+        closeLightbox();
+        setCMSOpen(false);
     }
 });
 
@@ -199,7 +212,7 @@ function renderCMSList() {
     list.innerHTML = appData.projects.map(p => `
         <li>
             <span><strong>${p.title}</strong> (${p.category})</span>
-            <button class="btn-delete" onclick="deleteProject(${p.id})">Ta bort</button>
+            <button type="button" class="btn-delete" onclick="deleteProject(${p.id})">Ta bort</button>
         </li>
     `).join('');
 }
