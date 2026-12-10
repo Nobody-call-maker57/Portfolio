@@ -11,7 +11,7 @@
     <!-- Navigation -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo" id="site-logo">Linda Bergman</a>
+            <a href="#" class="logo" id="site-logo">LINDA BERGMAN</a>
             <nav>
                 <ul>
                     <li><a href="#portfolio">Arbeten</a></li>
@@ -43,11 +43,11 @@
                 <img id="about-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Porträtt">
             </div>
             <div class="about-text">
-                <div class="section-header" style="margin-bottom: 1.5rem;">
+                <div class="section-header about-header">
                     <h2 id="about-heading">Om mig</h2>
                 </div>
-                <p id="about-bio" style="margin-bottom: 1.5rem; color: var(--text-secondary); font-size: 1.05rem;"></p>
-                <p style="font-weight: 500;">Baserad i Stockholm — Tillgänglig för uppdrag globalt.</p>
+                <p id="about-bio" class="about-bio"></p>
+                <p class="about-location">Baserad i Stockholm — Tillgänglig för uppdrag globalt.</p>
             </div>
         </div>
     </section>
@@ -96,12 +96,12 @@
     <!-- Lightbox för fullskärmsvisning -->
     <div class="lightbox" id="lightbox">
         <div class="lightbox-content">
-            <button class="close-lightbox" id="close-lightbox">&times;</button>
+            <button class="close-lightbox" id="close-lightbox" aria-label="Stäng bildvisning">&times;</button>
             <img id="lightbox-img" src="" alt="">
             <div class="lightbox-info">
                 <span class="item-category" id="lightbox-cat"></span>
-                <h3 id="lightbox-title" style="margin-bottom: 0.5rem;"></h3>
-                <p id="lightbox-desc" style="color: var(--text-secondary);"></p>
+                <h3 id="lightbox-title" class="lightbox-title">Projektvisning</h3>
+                <p id="lightbox-desc" class="lightbox-desc"></p>
             </div>
         </div>
     </div>
