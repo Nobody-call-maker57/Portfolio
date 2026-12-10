@@ -11,7 +11,7 @@
     <!-- Navigation -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo" id="site-logo">ALVA LINDSTRÖM</a>
+            <a href="#" class="logo" id="site-logo">Linda Bergman</a>
             <nav>
                 <ul>
                     <li><a href="#portfolio">Arbeten</a></li>
@@ -89,7 +89,7 @@
 
     <!-- Footer -->
     <footer>
-        <span>&copy; 2026 <span id="footer-name">Alva Lindström</span>. Alla rättigheter förbehållna.</span>
+        <span>&copy; 2026 <span id="footer-name">Linda Bergman</span>. Alla rättigheter förbehållna.</span>
         <button class="cms-trigger" id="open-cms-btn">Admin / CMS</button>
     </footer>
 
@@ -116,12 +116,24 @@
         <!-- Lägg till nytt projekt -->
         <div class="cms-section">
             <h3>Lägg till nytt projekt i galleriet</h3>
-            <form id="cms-add-form" style="display: grid; gap: 0.75rem;">
-                <input type="text" id="cms-title" placeholder="Projekttitel" required>
-                <input type="text" id="cms-category" placeholder="Kategori (t.ex. Porträtt, Arkitektur, Design)" required>
-                <input type="url" id="cms-image" placeholder="Bild-URL (https://...)" required>
-                <textarea id="cms-desc" rows="2" placeholder="Kort beskrivning av projektet"></textarea>
-                <button type="submit" class="btn-primary" style="width: 100%;">Publicera projekt</button>
+            <form id="cms-add-form" class="cms-form">
+                <div class="cms-field">
+                    <label for="cms-title">Projekttitel</label>
+                    <input type="text" id="cms-title" placeholder="Projekttitel" required>
+                </div>
+                <div class="cms-field">
+                    <label for="cms-category">Kategori</label>
+                    <input type="text" id="cms-category" placeholder="Kategori (t.ex. Porträtt, Arkitektur, Design)" required>
+                </div>
+                <div class="cms-field">
+                    <label for="cms-image">Bild-URL</label>
+                    <input type="url" id="cms-image" placeholder="Bild-URL (https://...)" required>
+                </div>
+                <div class="cms-field">
+                    <label for="cms-desc">Beskrivning</label>
+                    <textarea id="cms-desc" rows="2" placeholder="Kort beskrivning av projektet"></textarea>
+                </div>
+                <button type="submit" class="btn-primary cms-submit-btn">Publicera projekt</button>
             </form>
         </div>
 
@@ -134,20 +146,26 @@
         <!-- Redigera Om mig -->
         <div class="cms-section">
             <h3>Redigera "Om mig" & Profil</h3>
-            <form id="cms-about-form" style="display: grid; gap: 0.75rem;">
-                <label>Namn / Varumärke</label>
-                <input type="text" id="cms-site-name">
-                <label>Profilbild (URL)</label>
-                <input type="url" id="cms-about-img">
-                <label>Biografi</label>
-                <textarea id="cms-about-text" rows="4"></textarea>
-                <button type="submit" class="btn-primary" style="width: 100%;">Spara profil</button>
+            <form id="cms-about-form" class="cms-form">
+                <div class="cms-field">
+                    <label for="cms-site-name">Namn / Varumärke</label>
+                    <input type="text" id="cms-site-name">
+                </div>
+                <div class="cms-field">
+                    <label for="cms-about-img">Profilbild (URL)</label>
+                    <input type="url" id="cms-about-img">
+                </div>
+                <div class="cms-field">
+                    <label for="cms-about-text">Biografi</label>
+                    <textarea id="cms-about-text" rows="4"></textarea>
+                </div>
+                <button type="submit" class="btn-primary cms-submit-btn">Spara profil</button>
             </form>
         </div>
 
         <!-- Återställ standarddata -->
         <div>
-            <button class="btn-secondary" id="reset-cms-btn" style="width: 100%; color: #dc3545;">Återställ till standardinnehåll</button>
+            <button class="btn-secondary reset-cms-btn" id="reset-cms-btn">Återställ till standardinnehåll</button>
         </div>
     </aside>
 
