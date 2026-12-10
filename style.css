@@ -425,3 +425,23 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+    .cms-form {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .cms-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    .cms-submit-btn {
+        width: 100%;
+    }
+
+    .reset-cms-btn {
+        width: 100%;
+        color: #dc3545;
+}
